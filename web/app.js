@@ -22,6 +22,19 @@
   const pick = a => a[Math.floor(Math.random() * a.length)];
   const plantName = (sp, v) => SPECIES[sp] + (v ? ' ' + VN[v] : '');
   const potNo = id => 'No. ' + String(id).padStart(3, '0');
+  // mock-only focus helpers, same output shape as engine.py (format_focus, focus_summary)
+  const localDay = ts => { const d = new Date(ts * 1000), p = n => String(n).padStart(2, '0'); return `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`; };
+  const fmtFocus = s => { const m = Math.floor(Math.max(0, s) / 60); return `${Math.floor(m / 60)} h ${m % 60} min`; };
+  function mockFocus(map, t) {
+    const days = [];
+    for (let i = 6; i >= 0; i--) {
+      const d = new Date(t * 1000); d.setDate(d.getDate() - i);
+      const date = localDay(d.getTime() / 1000), seconds = map[date] || 0;
+      days.push({ date, seconds, label: fmtFocus(seconds) });
+    }
+    const today = days[6];
+    return { today: { seconds: today.seconds, label: today.label }, days };
+  }
 
   // ---------------------------------------------------------------- mock backend
   function freshPot() { return { growth: 0.02, stress: 0, seed: randSeed(), phase: 'growing', rare: false, variant: null, bonus: 0, active: 0 }; }
@@ -33,7 +46,7 @@
       settings: { species: qs.get('species') || 'monstera', factors: { keyboard: false, mouse: true, fullscreen: true, media: false }, grace_min: 2, break_min: 15, sound: true, grow_hours: 4 },
       plants: Object.fromEntries(Object.keys(SPECIES).map(k => [k, freshPot()])), collection: [], display: null,
       brk: null, reminder: false, anchor: now(), last: { keyboard: 0, mouse: now(), fullscreen: 0, media: 0 },
-      pots: 0, mode: 'growing', idle: 0, nextId: 1
+      pots: 0, mode: 'growing', idle: 0, nextId: 1, focus: {}
     };
     if (pv) {
       const p = st.plants[st.settings.species];
@@ -71,6 +84,7 @@
       if (st.brk) { st.mode = 'sleeping'; p.growth += R.base * g; p.stress -= dt / 120; }
       else if (st.idle <= st.settings.grace_min * 60) {
         st.mode = 'growing'; p.growth += R.grow * g; if (!pv) p.stress -= dt / 120;
+        const day = localDay(t); st.focus[day] = (st.focus[day] || 0) + dt;   // real seconds, not sped up
         p.active += g;
         if (p.phase === 'bonus') { p.bonus = Math.min(BONUS_S, p.bonus + g); if (p.bonus >= BONUS_S) { p.phase = 'complete'; p.rare = true; } }
       }
@@ -96,7 +110,7 @@
         reminder: st.reminder, pots_done: st.pots, signals, view: MODE, shell: 'mock',
         pot: { seed: p.seed, phase: p.phase, rare: p.rare, variant: p.variant, vk: p.rare ? 1 : p.phase === 'bonus' ? p.bonus / BONUS_S : 0,
           bonus: p.bonus, bonus_total: BONUS_S, bonus_eta: (BONUS_S - p.bonus) / speed, active: p.active, next_id: st.nextId },
-        collection_n: st.collection.length, gold_n: st.collection.filter(c => c.rare).length,
+        collection_n: st.collection.length, gold_n: st.collection.filter(c => c.rare).length, focus: mockFocus(st.focus, t),
         display: st.collection.find(c => c.id === st.display) || null
       };
     }
@@ -342,9 +356,40 @@
     if (ghSel !== null && !coll.some(c => c.id === ghSel)) ghSel = null;
     renderGreenhouse();
   }
+  // summary row: Plants grown, Rare, Focus today. Text is set with textContent, so data is never parsed as HTML.
+  function ghTile(parent, value, caption) {
+    const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span');
+    b.textContent = value;
+    s.textContent = caption;
+    d.append(b, s);
+    parent.appendChild(d);
+  }
+  function renderGhStats() {
+    const box = $('ghStats');
+    const focus = S && S.focus && S.focus.today ? S.focus.today.label : '—';
+    box.textContent = '';
+    ghTile(box, coll.length, 'Plants grown');
+    ghTile(box, coll.filter(c => c.rare).length, 'Rare');
+    ghTile(box, focus, 'Focus today');
+  }
+  // 7-day list under the summary row, oldest first, as sent by the server
+  function renderGhDays() {
+    const box = $('ghDays');
+    const days = S && S.focus && Array.isArray(S.focus.days) ? S.focus.days : [];
+    box.textContent = '';
+    days.forEach(d => {
+      const row = document.createElement('div'), when = document.createElement('span'), amt = document.createElement('b');
+      const [y, m, day] = String(d.date).split('-').map(Number);
+      const dt = new Date(y, m - 1, day);   // local date, so no UTC shift
+      when.textContent = isNaN(dt) ? String(d.date) : dt.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+      amt.textContent = d.label;
+      row.append(when, amt);
+      box.appendChild(row);
+    });
+  }
   function renderGreenhouse() {
     const n = coll.length, g = coll.filter(c => c.rare).length;
-    $('ghStats').innerHTML = `<div><b>${n}</b><span>Plants grown</span></div><div><b>${g}</b><span>Rare</span></div><div><b>${n ? Math.round(g / n * 100) : 0}%</b><span>Rare rate</span></div>`;
+    renderGhStats();
     $('ghEmpty').hidden = n > 0;
     $('ghList').hidden = ghSel !== null;
     $('ghDetail').hidden = ghSel === null;
@@ -491,6 +536,9 @@
       if (S.brk) $('petChip').textContent = 'Sleeping · ' + fmtClock(S.brk.remaining);
       return;
     }
+
+    // greenhouse focus stats follow the 1 s poll while the panel is open
+    if (!$('greenhouse').hidden) { renderGhStats(); renderGhDays(); }
 
     const status = $('status');
     status.className = 'status ' + S.mode;

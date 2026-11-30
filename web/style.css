@@ -229,6 +229,10 @@ body.is-pet:hover .pet-btn { opacity: 1; }
 .gh-stats div { flex: 1; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; }
 .gh-stats b { display: block; font: 600 18px/1.2 Georgia, serif; font-variant-numeric: tabular-nums; }
 .gh-stats span { font-size: 12px; color: var(--sub); }
+.gh-days { display: flex; flex-direction: column; gap: 6px; margin-bottom: 14px; }
+.gh-days div { display: flex; justify-content: space-between; align-items: center; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 6px 10px; }
+.gh-days span { font-size: 12.5px; color: var(--sub); }
+.gh-days b { font: 600 14px/1.2 Georgia, serif; font-variant-numeric: tabular-nums; }
 .gh-filter { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
 .gh-filter button { height: 26px; padding: 0 9px; font-size: 12.5px; border: 1px solid var(--line-strong); border-radius: 14px; background: var(--surface); color: var(--ink); }
 .gh-filter button:hover { border-color: var(--sage); }

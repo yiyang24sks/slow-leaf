@@ -1,8 +1,11 @@
 """Slow Leaf - plant state engine (growth, wilting, breaks)."""
 import copy
+import datetime
 import json
+import math
 import os
 import random
+import re
 import threading
 import time
 
@@ -81,6 +84,40 @@ def clean_item(c):
         return None
 
 
+FOCUS_DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+
+
+def _is_valid_seconds(v):
+    return (isinstance(v, (int, float)) and not isinstance(v, bool)
+            and math.isfinite(v) and v >= 0)
+
+
+def clean_focus(raw):
+    """Keep only valid {YYYY-MM-DD: seconds} entries from a raw saved value."""
+    if not isinstance(raw, dict):
+        return {}
+    out = {}
+    for key, value in raw.items():
+        if not isinstance(key, str) or not FOCUS_DATE_RE.match(key):
+            continue
+        try:
+            datetime.date.fromisoformat(key)
+        except ValueError:
+            continue
+        if _is_valid_seconds(value):
+            out[key] = float(value)
+    return out
+
+
+def format_focus(seconds):
+    """Format seconds as 'H h M min', rounding down to whole minutes."""
+    if not _is_valid_seconds(seconds):
+        seconds = 0.0
+    minutes = math.floor(seconds / 60)
+    hours, rem = divmod(minutes, 60)
+    return f"{hours} h {rem} min"
+
+
 def data_dir():
     base = os.environ.get("APPDATA") or os.path.expanduser("~/.config")
     path = os.path.join(base, "SlowLeaf")
@@ -100,6 +137,7 @@ class Engine:
         self.display = None              # collection id shown in the desktop window, or None
         self.next_id = 1                 # numbers are never reused, even after deleting
         self.pots_done = 0
+        self.focus = {}                  # local date (YYYY-MM-DD) -> real Growing_Mode seconds
         self.brk = None
         self.reminder = False
         self.anchor = time.time()
@@ -117,8 +155,17 @@ class Engine:
         try:
             with open(self.path, "r", encoding="utf-8") as fh:
                 data = json.load(fh)
-        except (OSError, ValueError):
+        except OSError:
             return
+        except ValueError:
+            # Unreadable file: move it aside so no later save can overwrite the original data.
+            stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
+            try:
+                os.replace(self.path, f"{self.path}.bad-{stamp}")
+            except OSError:
+                pass
+            return
+        self.focus = clean_focus(data.get("focus"))
         s = data.get("settings", {})
         if s.get("species") in SPECIES:
             self.settings["species"] = s["species"]
@@ -147,7 +194,8 @@ class Engine:
     def save(self):
         with self.lock:
             data = {"settings": self.settings, "plants": self.plants, "pots_done": self.pots_done,
-                    "collection": self.collection, "display": self.display, "next_id": self.next_id}
+                    "collection": self.collection, "display": self.display, "next_id": self.next_id,
+                    "focus": dict(self.focus)}
         tmp = self.path + ".tmp"
         try:
             with open(tmp, "w", encoding="utf-8") as fh:
@@ -161,6 +209,14 @@ class Engine:
         g = 1.0 / (self.settings["grow_hours"] * 3600.0)
         return g, g / 1.5
 
+    def _add_focus(self, seconds, now):
+        """Add real Focus_Time to the local date that `now` falls on (the end of the step)."""
+        if not _is_valid_seconds(seconds) or seconds <= 0 or not math.isfinite(now):
+            return
+        key = datetime.date.fromtimestamp(now).isoformat()
+        with self.lock:
+            self.focus[key] = self.focus.get(key, 0.0) + float(seconds)
+
     # ---------- main loop ----------
     def run(self):
         last = time.time()
@@ -169,9 +225,13 @@ class Engine:
             dt = min(5.0, max(0.0, now - last))   # cap: PC sleep must not count as idle
             last = now
             self.tick(dt, now)
-            if now - self._last_save > 20:
-                self._last_save = now
-                self.save()
+            self._maybe_save(now)
+
+    def _maybe_save(self, now):
+        """Save at most once per 20 seconds."""
+        if now - self._last_save > 20:
+            self._last_save = now
+            self.save()
 
     def stop(self):
         self._stop.set()
@@ -207,6 +267,7 @@ class Engine:
                 p["growth"] += grow_rate * g
                 p["stress"] -= STRESS_DOWN * dt
                 p["active"] += g
+                self._add_focus(dt, now)            # real seconds, not speed-multiplied
                 if p["phase"] == "bonus":           # golden chance only counts active time
                     p["bonus"] = min(BONUS_SECONDS, p["bonus"] + g)
                     if p["bonus"] >= BONUS_SECONDS:
@@ -336,6 +397,19 @@ class Engine:
         with self.lock:
             self.view = v
 
+    def focus_summary(self, now):
+        """Focus_Time for the 7 local dates ending on the date of `now`, oldest first, zero filled."""
+        today = datetime.date.fromtimestamp(now)
+        with self.lock:
+            focus = dict(self.focus)
+        days = []
+        for offset in range(6, -1, -1):
+            key = (today - datetime.timedelta(days=offset)).isoformat()
+            seconds = focus.get(key, 0.0)
+            days.append({"date": key, "seconds": seconds, "label": format_focus(seconds)})
+        latest = days[-1]
+        return {"today": {"seconds": latest["seconds"], "label": latest["label"]}, "days": days}
+
     def snapshot(self):
         now = time.time()
         with self.lock:
@@ -373,6 +447,7 @@ class Engine:
                 "collection_n": len(self.collection),
                 "gold_n": sum(1 for c in self.collection if c["rare"]),
                 "display": next((copy.deepcopy(c) for c in self.collection if c["id"] == self.display), None),
+                "focus": self.focus_summary(now),
             }
 
     def _pot_info(self, p):

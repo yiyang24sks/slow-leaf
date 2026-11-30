@@ -31,3 +31,9 @@ Preview the visuals only: open `web/index.html?preview=0.8` in a browser
 - The greenhouse (house icon) lists all finished plants; any of them can be put on the desktop.
 - Finished plants can also be discarded. In the greenhouse: filter by plant or "Rare", delete one plant, or "Select" to delete several; ‹ › (or arrow keys) to browse.
 - Open `web/gallery.html` in a browser to see every look: rare forms, golden-chance steps, colours, pots, boards.
+
+## 使用 Kiro 开发
+
+本项目使用 Kiro 辅助开发。大部分功能是通过 Kiro 的对话功能完成的，没有使用 spec 流程。
+
+`.kiro/specs/daily-focus-stats-and-greenhouse-cleanup/` 记录了一次完整的 spec 流程（需求、设计、任务列表），对应"每日专注时长统计"和"删除温室稀有率统计"两项改动。

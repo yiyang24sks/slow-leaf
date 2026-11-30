@@ -1,0 +1,251 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create the test harness files": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249698
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059262244
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059337910
+      }
+    ],
+    "2.1 Remove the Rare rate tile": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249770
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059262283
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059337976
+      }
+    ],
+    "3.1 Add focus helper functions to `engine.py`": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249828
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059262311
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059338037
+      }
+    ],
+    "3.2 Add the focus accumulator and record Growing_Mode time": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249867
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059355461
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059383889
+      }
+    ],
+    "4.1 Load and save focus totals": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249889
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059390669
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059422705
+      }
+    ],
+    "4.2 Extract the save throttle into `_maybe_save(now)`": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249927
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059427687
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059462631
+      }
+    ],
+    "5. Checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249946
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059473487
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059625176
+      }
+    ],
+    "6.1 Add focus_summary and the focus key": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249965
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059517350
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059548283
+      }
+    ],
+    "7.1 Add the Focus today tile and the 7-day list in the UI": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059249984
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059548348
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059625110
+      }
+    ],
+    "7.2 Add the day list container": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059250002
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059262358
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059338086
+      }
+    ],
+    "7.3 Add styles for the day list": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059250021
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059262385
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059338140
+      }
+    ],
+    "8. Final checkpoint - Ensure all tests pass, ask the user if questions arise.": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059250041
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059630039
+      },
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059687740
+      }
+    ],
+    "1. Set up test support": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059337940
+      }
+    ],
+    "2. Remove the rare-rate tile from the greenhouse summary": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059338007
+      }
+    ],
+    "3. Add focus helpers and accumulation to the Engine": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059383906
+      }
+    ],
+    "4. Persist daily focus totals in state.json with no pruning": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059462671
+      }
+    ],
+    "6. Expose focus totals through the engine snapshot": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059548318
+      }
+    ],
+    "7. Render the focus stats in the greenhouse panel": [
+      {
+        "executionId": "772f14b1-8b9b-404c-b3e9-e79c88c5134b",
+        "chatSessionId": "sess_a2d131cb-bb0a-4aa5-a53f-c575627b22e8",
+        "timestamp": 1796059625147
+      }
+    ]
+  }
+}
